@@ -21,12 +21,12 @@ export function Header() {
           <span className="font-display text-xl font-extrabold uppercase leading-none">The Muscles<br/><span className="text-primary">Studio</span></span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          {nav.map((item) => <Link key={item.label} to={item.to} hash={"hash" in item ? item.hash : undefined} className={`text-xs font-bold uppercase tracking-widest transition-colors hover:text-primary ${pathname === item.to && !("hash" in item) ? "text-primary" : "text-muted-foreground"}`}>{item.label}</Link>)}
+          {nav.map((item) => "hash" in item ? <a key={item.label} href={`/#${item.hash}`} className="text-xs font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary">{item.label}</a> : <Link key={item.label} to={item.to} className={`text-xs font-bold uppercase tracking-widest transition-colors hover:text-primary ${pathname === item.to ? "text-primary" : "text-muted-foreground"}`}>{item.label}</Link>)}
         </nav>
         <Button asChild className="hidden h-11 rounded-none px-6 font-bold uppercase md:inline-flex"><a href="#membership">Join the studio <ChevronRight /></a></Button>
         <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</Button>
       </div>
-      {open && <nav className="border-t border-border bg-background px-5 py-5 md:hidden">{nav.map((item) => <Link key={item.label} to={item.to} hash={"hash" in item ? item.hash : undefined} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-sm font-bold uppercase">{item.label}</Link>)}</nav>}
+      {open && <nav className="border-t border-border bg-background px-5 py-5 md:hidden">{nav.map((item) => "hash" in item ? <a key={item.label} href={`/#${item.hash}`} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-sm font-bold uppercase">{item.label}</a> : <Link key={item.label} to={item.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-sm font-bold uppercase">{item.label}</Link>)}</nav>}
     </header>
   );
 }
