@@ -8,6 +8,7 @@ import { PageFrame } from "@/components/gym/SiteChrome";
 import heroImage from "@/assets/gym-hero.jpg";
 import strengthImage from "@/assets/gym-strength.jpg";
 import conditioningImage from "@/assets/gym-conditioning.jpg";
+import heroVideo from "@/assets/gym-hero-video.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -47,7 +48,7 @@ function HomePage() {
   }, []);
   return <div ref={root}><PageFrame>
     <section data-hero-section className="relative flex min-h-[92svh] items-end overflow-hidden pt-20">
-      <img data-hero-image src={heroImage} width={1920} height={1088} alt="Athletes training inside The Muscles Studio" className="absolute inset-0 size-full object-cover" />
+      <video data-hero-image src={heroVideo.url} poster={heroImage} autoPlay muted loop playsInline aria-label="Athletes training inside The Muscles Studio" className="absolute inset-0 size-full object-cover" />
       <div className="hero-shade absolute inset-0" />
       <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-5 pb-14 pt-32 lg:grid-cols-[1fr_280px] lg:px-8 lg:pb-20">
         <div><p data-hero className="section-kicker mb-5 text-xs font-bold uppercase tracking-[.25em] text-primary">Built for the committed</p><h1 data-hero className="max-w-4xl font-display text-6xl font-black uppercase leading-[.82] sm:text-8xl lg:text-[8.4rem]">Train hard.<br/><span className="text-primary">Live strong.</span></h1><p data-hero className="mt-7 max-w-xl text-base leading-7 text-foreground/75 sm:text-lg">Serious coaching. Elite equipment. A focused community built to move you forward.</p><div data-hero className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg" className="h-13 rounded-none px-8 font-bold uppercase"><a href="#membership">Start training <ArrowRight /></a></Button><Button asChild size="lg" variant="outline" className="h-13 rounded-none px-8 font-bold uppercase"><a href="#services">Explore services</a></Button></div></div>
