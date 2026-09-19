@@ -1,14 +1,27 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, Bot, ChevronRight, Dumbbell, Github, Linkedin, Mail, Menu, Send, X } from "lucide-react";
+import { ArrowUp, Bot, ChevronRight, Menu, Send, X } from "lucide-react";
 import { FormEvent, ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/gym/ThemeToggle";
+import logo from "@/assets/logo.png.asset.json";
 
 const nav = [
-  { label: "Home", to: "/" },
-  { label: "Services", to: "/", hash: "services" },
-  { label: "Membership", to: "/", hash: "membership" },
-  { label: "About", to: "/about" },
-] as const;
+  { label: "Home", to: "/" as const },
+  { label: "Courses", to: "/courses" as const },
+  { label: "Trainers", to: "/trainers" as const },
+  { label: "Blog", to: "/blog" as const },
+  { label: "About", to: "/about" as const },
+  { label: "Contact", to: "/contact" as const },
+];
+
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <Link to="/" className={`flex items-center gap-3 ${className}`} aria-label="The Muscles Studio home">
+      <img src={logo.url} width={44} height={44} alt="The Muscles Studio logo" className="size-11 object-contain" />
+      <span className="font-display text-xl font-extrabold uppercase leading-none">The Muscles<br /><span className="text-primary">Studio</span></span>
+    </Link>
+  );
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -16,17 +29,23 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
-        <Link to="/" className="flex items-center gap-3" aria-label="The Muscles Studio home">
-          <span className="grid size-10 place-items-center bg-primary text-primary-foreground"><Dumbbell size={21} strokeWidth={2.5} /></span>
-          <span className="font-display text-xl font-extrabold uppercase leading-none">The Muscles<br/><span className="text-primary">Studio</span></span>
-        </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          {nav.map((item) => "hash" in item ? <a key={item.label} href={`/#${item.hash}`} className="text-xs font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary">{item.label}</a> : <Link key={item.label} to={item.to} className={`text-xs font-bold uppercase tracking-widest transition-colors hover:text-primary ${pathname === item.to ? "text-primary" : "text-muted-foreground"}`}>{item.label}</Link>)}
+        <Logo />
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+          {nav.map((item) => (
+            <Link key={item.label} to={item.to} className={`text-xs font-bold uppercase tracking-widest transition-colors hover:text-primary ${pathname === item.to ? "text-primary" : "text-muted-foreground"}`}>{item.label}</Link>
+          ))}
         </nav>
-        <Button asChild className="hidden h-11 rounded-none px-6 font-bold uppercase md:inline-flex"><a href="#membership">Join the studio <ChevronRight /></a></Button>
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button asChild className="hidden h-11 rounded-none px-6 font-bold uppercase lg:inline-flex"><Link to="/contact">Join the studio <ChevronRight /></Link></Button>
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</Button>
+        </div>
       </div>
-      {open && <nav className="border-t border-border bg-background px-5 py-5 md:hidden">{nav.map((item) => "hash" in item ? <a key={item.label} href={`/#${item.hash}`} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-sm font-bold uppercase">{item.label}</a> : <Link key={item.label} to={item.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-sm font-bold uppercase">{item.label}</Link>)}</nav>}
+      {open && (
+        <nav className="border-t border-border bg-background px-5 py-5 lg:hidden">
+          {nav.map((item) => <Link key={item.label} to={item.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-sm font-bold uppercase">{item.label}</Link>)}
+        </nav>
+      )}
     </header>
   );
 }
@@ -36,9 +55,26 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-border bg-panel pt-24">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 whitespace-nowrap text-center font-display text-[18vw] font-black uppercase leading-none text-foreground/[0.035]">Muscles Studio</div>
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-28 lg:grid-cols-3 lg:px-8">
-        <div><div className="mb-5 flex items-center gap-3"><span className="grid size-10 place-items-center bg-primary text-primary-foreground"><Dumbbell /></span><span className="font-display text-2xl font-black uppercase">The Muscles Studio</span></div><p className="max-w-sm text-sm leading-7 text-muted-foreground">Built for people who want stronger bodies, sharper discipline, and measurable progress.</p></div>
-        <div><p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Explore</p><div className="grid gap-3 text-sm"><Link to="/">Home</Link><Link to="/" hash="services">Services</Link><Link to="/" hash="membership">Membership</Link><Link to="/about">About us</Link></div></div>
-        <div><p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Demo contact</p><p className="text-sm text-muted-foreground">Mon — Sat · 6:00 AM — 11:00 PM</p><a className="mt-3 block text-sm hover:text-primary" href="mailto:azkaazeem804@gmail.com">azkaazeem804@gmail.com</a></div>
+        <div>
+          <Logo className="mb-5" />
+          <p className="max-w-sm text-sm leading-7 text-muted-foreground">Built for people who want stronger bodies, sharper discipline, and measurable progress.</p>
+        </div>
+        <div>
+          <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Explore</p>
+          <div className="grid gap-3 text-sm">
+            <Link to="/">Home</Link>
+            <Link to="/courses">Courses</Link>
+            <Link to="/trainers">Trainers</Link>
+            <Link to="/blog">Blog</Link>
+            <Link to="/about">About us</Link>
+            <Link to="/contact">Contact</Link>
+          </div>
+        </div>
+        <div>
+          <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Demo contact</p>
+          <p className="text-sm text-muted-foreground">Mon — Sat · 6:00 AM — 11:00 PM</p>
+          <a className="mt-3 block text-sm hover:text-primary" href="mailto:azkaazeem804@gmail.com">azkaazeem804@gmail.com</a>
+        </div>
       </div>
       <div className="relative border-t border-border/70 px-5 py-6 text-center text-xs uppercase tracking-widest text-muted-foreground">© 2026 The Muscles Studio</div>
     </footer>
@@ -47,30 +83,32 @@ export function Footer() {
 
 const cannedAnswers = [
   { keys: ["service", "training", "offer"], answer: "We offer strength training, conditioning, personal coaching, and mobility sessions." },
-  { keys: ["price", "plan", "membership", "fee"], answer: "Demo memberships start from $29/month. See the Membership section for all plans." },
+  { keys: ["course", "class", "program"], answer: "Visit the Courses page for strength, conditioning, mobility and fat-loss programs." },
+  { keys: ["trainer", "coach", "team"], answer: "Our coaching team is listed on the Trainers page with their specialities." },
+  { keys: ["price", "plan", "membership", "fee"], answer: "Demo memberships start from $29/month. See the Membership section on the home page." },
   { keys: ["time", "open", "hour"], answer: "The demo schedule is Monday to Saturday, 6:00 AM to 11:00 PM." },
-  { keys: ["founder", "developer", "azka"], answer: "This website demo was developed by Azka Azeem. Founder details can be updated on the About page." },
+  { keys: ["contact", "email", "call", "visit"], answer: "Use the Contact page form, or email azkaazeem804@gmail.com." },
 ];
 
 export function DemoAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState([{ from: "bot", text: "Hi! Ask me about our services, membership, hours, or team." }]);
+  const [messages, setMessages] = useState([{ from: "bot", text: "Hi! Ask me about our courses, trainers, membership or hours." }]);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const value = input.trim();
     if (!value) return;
     const match = cannedAnswers.find((item) => item.keys.some((key) => value.toLowerCase().includes(key)));
-    setMessages((current) => [...current, { from: "user", text: value }, { from: "bot", text: match?.answer ?? "I can help with services, membership, opening hours, and team information." }]);
+    setMessages((current) => [...current, { from: "user", text: value }, { from: "bot", text: match?.answer ?? "I can help with courses, trainers, membership, opening hours and contact details." }]);
     setInput("");
   };
   return (
     <>
       <Button size="icon" className="fixed bottom-6 right-5 z-50 size-14 rounded-full shadow-2xl" onClick={() => setOpen(!open)} aria-label="Open studio assistant">{open ? <X /> : <Bot />}</Button>
       {open && <aside className="fixed bottom-24 right-5 z-50 flex h-[430px] w-[calc(100vw-2.5rem)] max-w-sm flex-col border border-border bg-popover shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-border p-4"><span className="grid size-9 place-items-center bg-primary text-primary-foreground"><Bot size={18}/></span><div><p className="text-sm font-bold">Studio Assistant</p><p className="text-xs text-muted-foreground">Demo mode</p></div></div>
+        <div className="flex items-center gap-3 border-b border-border p-4"><span className="grid size-9 place-items-center bg-primary text-primary-foreground"><Bot size={18} /></span><div><p className="text-sm font-bold">Studio Assistant</p><p className="text-xs text-muted-foreground">Demo mode</p></div></div>
         <div className="chat-scroll flex-1 space-y-3 overflow-y-auto p-4">{messages.map((message, index) => <div key={`${message.from}-${index}`} className={`max-w-[85%] p-3 text-sm leading-6 ${message.from === "user" ? "ml-auto bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>{message.text}</div>)}</div>
-        <form onSubmit={submit} className="flex gap-2 border-t border-border p-3"><input value={input} onChange={(e) => setInput(e.target.value)} className="min-w-0 flex-1 border border-input bg-background px-3 text-sm outline-none focus:border-primary" placeholder="Ask a question..." aria-label="Message"/><Button size="icon" aria-label="Send message"><Send /></Button></form>
+        <form onSubmit={submit} className="flex gap-2 border-t border-border p-3"><input value={input} onChange={(e) => setInput(e.target.value)} className="min-w-0 flex-1 border border-input bg-background px-3 text-sm outline-none focus:border-primary" placeholder="Ask a question..." aria-label="Message" /><Button size="icon" aria-label="Send message"><Send /></Button></form>
       </aside>}
     </>
   );
@@ -80,4 +118,14 @@ export function PageFrame({ children }: { children: ReactNode }) {
   return <><Header /><main>{children}</main><Footer /><Button size="icon" variant="secondary" className="fixed bottom-6 left-5 z-40 size-11 rounded-full border border-border" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></Button><DemoAssistant /></>;
 }
 
-export const SocialLinks = () => <div className="flex gap-2"><Button asChild size="icon" variant="secondary"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a></Button><Button asChild size="icon" variant="secondary"><a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a></Button><Button asChild size="icon" variant="secondary"><a href="mailto:azkaazeem804@gmail.com" aria-label="Email"><Mail /></a></Button></div>;
+export function PageHero({ kicker, title, highlight, text }: { kicker: string; title: string; highlight?: string; text: string }) {
+  return (
+    <section className="industrial-grid px-5 pb-16 pt-36 lg:px-8 lg:pb-24">
+      <div className="mx-auto max-w-7xl">
+        <p className="section-kicker text-xs font-bold uppercase tracking-[.25em] text-primary">{kicker}</p>
+        <h1 className="mt-5 max-w-5xl font-display text-6xl font-black uppercase leading-[.9] sm:text-8xl">{title} {highlight && <span className="text-primary">{highlight}</span>}</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{text}</p>
+      </div>
+    </section>
+  );
+}
