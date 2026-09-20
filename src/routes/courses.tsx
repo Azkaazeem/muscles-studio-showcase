@@ -10,7 +10,7 @@ export const Route = createFileRoute("/courses")({
   head: () => ({
     meta: [
       { title: "Courses & Programs | The Muscles Studio" },
-      { name: "description", content: "Strength, conditioning, fat loss and mobility courses with clear levels, durations and weekly schedules at The Muscles Studio." },
+      { name: "description", content: "Men’s strength, conditioning, fat loss, and mobility courses with clear levels and weekly schedules at The Muscles Studio." },
       { property: "og:title", content: "Courses & Programs | The Muscles Studio" },
       { property: "og:description", content: "Structured gym programs for strength, conditioning, fat loss and mobility." },
       { property: "og:type", content: "website" },
@@ -41,7 +41,7 @@ function CoursesPage() {
     return () => context.revert();
   }, []);
   return <div ref={root}><PageFrame>
-    <PageHero kicker="Programs" title="Train with a" highlight="plan." text="Every course has a clear structure, a defined length and a coach who keeps you accountable." />
+    <PageHero kicker="Men’s programs" title="Train with a" highlight="plan." text="Every course has a clear structure, a defined length, and a coach who keeps you accountable." />
     <section className="px-5 pb-24 lg:px-8 lg:pb-32"><div className="mx-auto max-w-7xl grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
       {courses.map(({ icon: Icon, ...course }) => (
         <article data-reveal key={course.title} className="bg-card p-8 transition-colors hover:bg-secondary">

@@ -2,6 +2,9 @@
 
 - [x] Build the black and yellow visual system
 - [x] Build animated home page with gym essentials
-- [x] Build About page with founder and developer details
+- [x] Build About page with company team details
 - [x] Add navigation, footer watermark, back-to-top, and demo assistant
 - [x] Verify desktop and mobile presentation
+- [x] Add Courses, Trainers, Blog, Contact, SEO, logo, and theme toggle
+- [x] Update the site for a gents-only gym
+- [x] Stack and center the footer watermark at the bottom
