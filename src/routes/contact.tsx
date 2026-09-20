@@ -59,6 +59,6 @@ function ContactPage() {
         </div>
         <div className="mt-10 border-l-2 border-primary pl-5 font-display text-xl font-bold uppercase leading-tight">First session and studio tour are free.</div>
       </div>
-    </div></div></section>
+    </div></section>
   </PageFrame>;
 }

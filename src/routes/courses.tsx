@@ -56,6 +56,6 @@ function CoursesPage() {
           <Button asChild variant="secondary" className="mt-7 w-full rounded-none font-bold uppercase"><Link to="/contact">Enquire <ArrowRight /></Link></Button>
         </article>
       ))}
-    </div></div></section>
+    </div></section>
   </PageFrame></div>;
 }

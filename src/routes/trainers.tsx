@@ -57,6 +57,6 @@ function TrainersPage() {
           </div>
         </article>
       ))}
-    </div></div></section>
+    </div></section>
   </PageFrame></div>;
 }
