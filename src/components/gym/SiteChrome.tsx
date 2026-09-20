@@ -53,11 +53,11 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-panel pt-24">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 whitespace-nowrap text-center font-display text-[18vw] font-black uppercase leading-none text-foreground/[0.035]">Muscles Studio</div>
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-28 lg:grid-cols-3 lg:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-center text-center font-display text-[25vw] font-black uppercase leading-[.72] text-foreground/[0.035] sm:text-[18vw] lg:bottom-16 lg:text-[13vw]"><span>Muscles</span><span>Studio</span></div>
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-56 lg:grid-cols-3 lg:px-8 lg:pb-72">
         <div>
           <Logo className="mb-5" />
-          <p className="max-w-sm text-sm leading-7 text-muted-foreground">Built for people who want stronger bodies, sharper discipline, and measurable progress.</p>
+          <p className="max-w-sm text-sm leading-7 text-muted-foreground">A focused men’s gym for stronger bodies, sharper discipline, and measurable progress.</p>
         </div>
         <div>
           <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Explore</p>
@@ -82,7 +82,7 @@ export function Footer() {
 }
 
 const cannedAnswers = [
-  { keys: ["service", "training", "offer"], answer: "We offer strength training, conditioning, personal coaching, and mobility sessions." },
+  { keys: ["service", "training", "offer"], answer: "We are a men’s gym offering strength training, conditioning, personal coaching, and mobility sessions." },
   { keys: ["course", "class", "program"], answer: "Visit the Courses page for strength, conditioning, mobility and fat-loss programs." },
   { keys: ["trainer", "coach", "team"], answer: "Our coaching team is listed on the Trainers page with their specialities." },
   { keys: ["price", "plan", "membership", "fee"], answer: "Demo memberships start from $29/month. See the Membership section on the home page." },

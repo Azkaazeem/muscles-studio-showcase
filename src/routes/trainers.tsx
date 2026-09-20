@@ -13,7 +13,7 @@ export const Route = createFileRoute("/trainers")({
   head: () => ({
     meta: [
       { title: "Our Trainers | The Muscles Studio" },
-      { name: "description", content: "Meet the coaching team at The Muscles Studio — strength, conditioning, mobility and nutrition specialists." },
+      { name: "description", content: "Meet the men’s coaching team at The Muscles Studio — strength, conditioning, mobility, and nutrition specialists." },
       { property: "og:title", content: "Our Trainers | The Muscles Studio" },
       { property: "og:description", content: "Certified coaches who program, correct and push you every session." },
       { property: "og:type", content: "website" },
@@ -41,7 +41,7 @@ function TrainersPage() {
     return () => context.revert();
   }, []);
   return <div ref={root}><PageFrame>
-    <PageHero kicker="Coaching team" title="Coaches who" highlight="pay attention." text="Placeholder profiles for the demo — real names, photos and credentials can be added later." />
+    <PageHero kicker="Men’s coaching team" title="Coaches who" highlight="pay attention." text="Placeholder profiles for the demo — real names, photos, and credentials can be added later." />
     <section className="px-5 pb-24 lg:px-8 lg:pb-32"><div className="mx-auto grid max-w-7xl gap-px bg-border lg:grid-cols-3">
       {trainers.map((trainer) => (
         <article data-reveal key={trainer.name} className="group bg-card">
@@ -57,6 +57,6 @@ function TrainersPage() {
           </div>
         </article>
       ))}
-    </div></div></section>
+    </div></section>
   </PageFrame></div>;
 }

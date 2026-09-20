@@ -8,7 +8,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact The Muscles Studio | Book a Free Tour" },
-      { name: "description", content: "Send an enquiry, book a studio tour, or ask about memberships and coaching at The Muscles Studio." },
+      { name: "description", content: "Send an enquiry, book a tour, or ask about men’s memberships and coaching at The Muscles Studio." },
       { property: "og:title", content: "Contact The Muscles Studio" },
       { property: "og:description", content: "Book a free studio tour or ask about memberships and coaching." },
       { property: "og:type", content: "website" },
@@ -59,6 +59,6 @@ function ContactPage() {
         </div>
         <div className="mt-10 border-l-2 border-primary pl-5 font-display text-xl font-bold uppercase leading-tight">First session and studio tour are free.</div>
       </div>
-    </div></div></section>
+    </div></section>
   </PageFrame>;
 }

@@ -53,6 +53,6 @@ function BlogPage() {
           </div>
         </article>
       ))}
-    </div></div></section>
+    </div></section>
   </PageFrame></div>;
 }
