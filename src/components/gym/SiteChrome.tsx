@@ -53,7 +53,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-panel pt-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center text-center font-display text-[27vw] font-black uppercase leading-[.67] text-foreground/[0.035] sm:text-[20vw] lg:text-[14vw]"><span>Muscles</span><span>Studio</span></div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-center text-center font-display text-[25vw] font-black uppercase leading-[.72] text-foreground/[0.035] sm:text-[18vw] lg:bottom-16 lg:text-[13vw]"><span>Muscles</span><span>Studio</span></div>
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-56 lg:grid-cols-3 lg:px-8 lg:pb-72">
         <div>
           <Logo className="mb-5" />
