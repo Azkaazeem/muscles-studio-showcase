@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Dumbbell, HeartPulse, Target, Users } from "lucide-react";
 import { PageFrame } from "@/components/gym/SiteChrome";
 import { Button } from "@/components/ui/button";
-import strengthImage from "@/assets/gym-strength.jpg";
+import strengthImage from "@/assets/gym-strength-modest.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
