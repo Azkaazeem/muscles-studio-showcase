@@ -8,7 +8,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact The Muscles Studio | Book a Free Tour" },
-      { name: "description", content: "Send an enquiry, book a tour, or ask about men’s memberships and coaching at The Muscles Studio." },
+      { name: "description", content: "Contact The Muscles Studio in Mehmoodabad, Karachi for memberships, coaching, classes, WhatsApp and hiring." },
       { property: "og:title", content: "Contact The Muscles Studio" },
       { property: "og:description", content: "Book a free studio tour or ask about memberships and coaching." },
       { property: "og:type", content: "website" },
@@ -52,12 +52,12 @@ function ContactPage() {
       <div className="bg-panel p-7 sm:p-10">
         <h2 className="font-display text-3xl font-black uppercase">Studio details</h2>
         <div className="mt-8 grid gap-7 text-sm">
-          <p className="flex gap-4"><MapPin className="size-5 shrink-0 text-primary" /><span>Demo address line 1,<br />City, Country</span></p>
-          <p className="flex gap-4"><Phone className="size-5 shrink-0 text-primary" /><span>+92 300 0000000</span></p>
-          <a href="mailto:azkaazeem804@gmail.com" className="flex gap-4 hover:text-primary"><Mail className="size-5 shrink-0 text-primary" /><span>azkaazeem804@gmail.com</span></a>
-          <p className="flex gap-4"><Clock className="size-5 shrink-0 text-primary" /><span>Monday — Saturday<br />6:00 AM — 11:00 PM</span></p>
+           <p className="flex gap-4"><MapPin className="size-5 shrink-0 text-primary" /><span>Mehmoodabad #2, Main Road,<br />near Baig Sons Super Store, Karachi</span></p>
+           <p className="flex gap-4"><Phone className="size-5 shrink-0 text-primary" /><span><a href="tel:+923208200254" className="hover:text-primary">0320-8200254 · WhatsApp & hiring</a><br/><a href="tel:+923090945325" className="hover:text-primary">0309-0945325 · Google listing</a></span></p>
+           <p className="flex gap-4"><Mail className="size-5 shrink-0 text-primary" /><span>Instagram · Facebook · YouTube · TikTok</span></p>
+           <p className="flex gap-4"><Clock className="size-5 shrink-0 text-primary" /><span>Open daily<br />Closes at 2:00 AM</span></p>
         </div>
-        <div className="mt-10 border-l-2 border-primary pl-5 font-display text-xl font-bold uppercase leading-tight">First session and studio tour are free.</div>
+         <div className="mt-10 border-l-2 border-primary pl-5 font-display text-xl font-bold uppercase leading-tight">Expansion coming to Shaheed-e-Millat Road, under By-Pass, Karachi.</div>
       </div>
     </div></section>
   </PageFrame>;

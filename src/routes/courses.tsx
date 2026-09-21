@@ -10,7 +10,7 @@ export const Route = createFileRoute("/courses")({
   head: () => ({
     meta: [
       { title: "Courses & Programs | The Muscles Studio" },
-      { name: "description", content: "Men’s strength, conditioning, fat loss, and mobility courses with clear levels and weekly schedules at The Muscles Studio." },
+      { name: "description", content: "Strength, cardio, weight loss, muscle gain, Zumba, Yoga, Aerobics and challenges at The Muscles Studio." },
       { property: "og:title", content: "Courses & Programs | The Muscles Studio" },
       { property: "og:description", content: "Structured gym programs for strength, conditioning, fat loss and mobility." },
       { property: "og:type", content: "website" },
@@ -29,6 +29,9 @@ const courses = [
   { icon: HeartPulse, title: "Mobility & Recovery", level: "All levels", weeks: "4 weeks", days: "2 days / week", text: "Improve range of motion, reduce stiffness and train pain-free." },
   { icon: Timer, title: "Early Bird HIIT", level: "Intermediate", weeks: "6 weeks", days: "3 days / week", text: "Short, sharp 6 AM sessions designed around a busy schedule." },
   { icon: Dumbbell, title: "Personal Coaching Track", level: "Custom", weeks: "Ongoing", days: "Flexible", text: "One-to-one programming built completely around your goals." },
+  { icon: Activity, title: "Zumba, Yoga & Aerobics", level: "All levels", weeks: "Ongoing", days: "Scheduled", text: "Coach-led group classes for movement, energy, flexibility, and fitness." },
+  { icon: Flame, title: "46 Days Challenge", level: "Challenge", weeks: "46 days", days: "Structured", text: "Mitti se Mahal Tak — a focused transformation challenge with coaching and accountability." },
+  { icon: Timer, title: "Cindy AMRAP", level: "Intermediate", weeks: "20 minutes", days: "Challenge", text: "A CrossFit-style AMRAP workout that tests pace, endurance, and consistency." },
 ];
 
 function CoursesPage() {
@@ -41,7 +44,7 @@ function CoursesPage() {
     return () => context.revert();
   }, []);
   return <div ref={root}><PageFrame>
-    <PageHero kicker="Men’s programs" title="Train with a" highlight="plan." text="Every course has a clear structure, a defined length, and a coach who keeps you accountable." />
+    <PageHero kicker="Programs & classes" title="Train with a" highlight="plan." text="Programs for men and women, with clear structure and certified coaches who keep you accountable." />
     <section className="px-5 pb-24 lg:px-8 lg:pb-32"><div className="mx-auto max-w-7xl grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
       {courses.map(({ icon: Icon, ...course }) => (
         <article data-reveal key={course.title} className="bg-card p-8 transition-colors hover:bg-secondary">

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PageFrame, PageHero } from "@/components/gym/SiteChrome";
-import strengthImage from "@/assets/gym-strength.jpg";
+import strengthImage from "@/assets/gym-strength-modest.jpg";
 import conditioningImage from "@/assets/gym-conditioning.jpg";
 import heroImage from "@/assets/gym-hero.jpg";
 

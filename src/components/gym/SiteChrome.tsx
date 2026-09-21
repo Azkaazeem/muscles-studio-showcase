@@ -1,9 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, Bot, ChevronRight, Menu, Send, X } from "lucide-react";
+import { ArrowUp, ChevronRight, Instagram, Menu, Send, X, Youtube } from "lucide-react";
 import { FormEvent, ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/gym/ThemeToggle";
 import logo from "@/assets/logo.png.asset.json";
+import robotAvatar from "@/assets/gym-ai-robot.png";
 
 const nav = [
   { label: "Home", to: "/" as const },
@@ -53,11 +54,11 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-panel pt-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-center text-center font-display text-[25vw] font-black uppercase leading-[.72] text-foreground/[0.035] sm:text-[18vw] lg:bottom-16 lg:text-[13vw]"><span>Muscles</span><span>Studio</span></div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-16 flex flex-col items-center text-center font-display text-[25vw] font-black uppercase leading-[.72] sm:text-[18vw] lg:bottom-10 lg:text-[13vw]"><span className="text-foreground/[0.06]">Muscles</span><span className="text-primary/[0.10]">Studio</span></div>
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-56 lg:grid-cols-3 lg:px-8 lg:pb-72">
         <div>
           <Logo className="mb-5" />
-          <p className="max-w-sm text-sm leading-7 text-muted-foreground">A focused men’s gym for stronger bodies, sharper discipline, and measurable progress.</p>
+          <p className="max-w-sm text-sm leading-7 text-muted-foreground">Premium training, certified coaching, and measurable progress for men and women in Karachi.</p>
         </div>
         <div>
           <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Explore</p>
@@ -71,9 +72,10 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Demo contact</p>
-          <p className="text-sm text-muted-foreground">Mon — Sat · 6:00 AM — 11:00 PM</p>
-          <a className="mt-3 block text-sm hover:text-primary" href="mailto:azkaazeem804@gmail.com">azkaazeem804@gmail.com</a>
+          <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">Visit & connect</p>
+          <p className="text-sm leading-6 text-muted-foreground">Mehmoodabad #2, Main Road, near Baig Sons Super Store, Karachi</p>
+          <a className="mt-3 block text-sm hover:text-primary" href="tel:+923208200254">0320-8200254 · WhatsApp & hiring</a>
+          <div className="mt-5 flex gap-3"><a href="https://www.instagram.com/themusclesstudio/?hl=en" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid size-10 place-items-center border border-border hover:border-primary hover:text-primary"><Instagram size={18}/></a><a href="https://youtube.com/@themusclesstudioofficial" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid size-10 place-items-center border border-border hover:border-primary hover:text-primary"><Youtube size={18}/></a></div>
         </div>
       </div>
       <div className="relative border-t border-border/70 px-5 py-6 text-center text-xs uppercase tracking-widest text-muted-foreground">© 2026 The Muscles Studio</div>
@@ -82,12 +84,12 @@ export function Footer() {
 }
 
 const cannedAnswers = [
-  { keys: ["service", "training", "offer"], answer: "We are a men’s gym offering strength training, conditioning, personal coaching, and mobility sessions." },
-  { keys: ["course", "class", "program"], answer: "Visit the Courses page for strength, conditioning, mobility and fat-loss programs." },
+  { keys: ["service", "training", "offer"], answer: "We offer cardio, strength training, weight loss, muscle gain, personal coaching, Zumba, Yoga and Aerobics for men and women." },
+  { keys: ["course", "class", "program"], answer: "Visit Courses for strength, conditioning, mobility, Zumba, Yoga, Aerobics and the 46 Days Challenge." },
   { keys: ["trainer", "coach", "team"], answer: "Our coaching team is listed on the Trainers page with their specialities." },
   { keys: ["price", "plan", "membership", "fee"], answer: "Demo memberships start from $29/month. See the Membership section on the home page." },
-  { keys: ["time", "open", "hour"], answer: "The demo schedule is Monday to Saturday, 6:00 AM to 11:00 PM." },
-  { keys: ["contact", "email", "call", "visit"], answer: "Use the Contact page form, or email azkaazeem804@gmail.com." },
+  { keys: ["time", "open", "hour"], answer: "The studio is open daily and closes at 2:00 AM. Please call to confirm holiday timings." },
+  { keys: ["contact", "email", "call", "visit"], answer: "Visit our Contact page or WhatsApp 0320-8200254. Our main branch is in Mehmoodabad #2, Karachi." },
 ];
 
 export function DemoAssistant() {
@@ -104,9 +106,9 @@ export function DemoAssistant() {
   };
   return (
     <>
-      <Button size="icon" className="fixed bottom-6 right-5 z-50 size-14 rounded-full shadow-2xl" onClick={() => setOpen(!open)} aria-label="Open studio assistant">{open ? <X /> : <Bot />}</Button>
+      <Button size="icon" className="fixed bottom-6 right-5 z-50 size-14 overflow-hidden rounded-full border-2 border-primary shadow-2xl" onClick={() => setOpen(!open)} aria-label="Open studio assistant">{open ? <X /> : <img src={robotAvatar} width={816} height={816} alt="" className="size-full object-cover" />}</Button>
       {open && <aside className="fixed bottom-24 right-5 z-50 flex h-[430px] w-[calc(100vw-2.5rem)] max-w-sm flex-col border border-border bg-popover shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-border p-4"><span className="grid size-9 place-items-center bg-primary text-primary-foreground"><Bot size={18} /></span><div><p className="text-sm font-bold">Studio Assistant</p><p className="text-xs text-muted-foreground">Demo mode</p></div></div>
+        <div className="flex items-center gap-3 border-b border-border p-4"><span className="grid size-10 place-items-center overflow-hidden bg-primary"><img src={robotAvatar} loading="lazy" width={816} height={816} alt="AI gym assistant" className="size-full object-cover" /></span><div><p className="text-sm font-bold">Studio Assistant</p><p className="text-xs text-muted-foreground">Demo mode</p></div></div>
         <div className="chat-scroll flex-1 space-y-3 overflow-y-auto p-4">{messages.map((message, index) => <div key={`${message.from}-${index}`} className={`max-w-[85%] p-3 text-sm leading-6 ${message.from === "user" ? "ml-auto bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>{message.text}</div>)}</div>
         <form onSubmit={submit} className="flex gap-2 border-t border-border p-3"><input value={input} onChange={(e) => setInput(e.target.value)} className="min-w-0 flex-1 border border-input bg-background px-3 text-sm outline-none focus:border-primary" placeholder="Ask a question..." aria-label="Message" /><Button size="icon" aria-label="Send message"><Send /></Button></form>
       </aside>}
