@@ -35,7 +35,7 @@ export function usePageMotion() {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((item) => {
-        const dir = item.dataset.reveal || "up";
+        const dir = item.dataset["reveal"] || "up";
         const vars: gsap.TweenVars = { opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: item, start: "top 88%" } };
         if (dir === "left") vars.x = -64;
         else if (dir === "right") vars.x = 64;
@@ -54,8 +54,8 @@ export function usePageMotion() {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
-        const target = parseFloat(el.dataset.count || "0");
-        const suffix = el.dataset.countSuffix ?? "";
+        const target = parseFloat(el.dataset["count"] || "0");
+        const suffix = el.dataset["countSuffix"] ?? "";
         const state = { value: 0 };
         el.textContent = `0${suffix}`;
         gsap.to(state, {
