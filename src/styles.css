@@ -102,6 +102,7 @@ body {
 .section-kicker::before { content: ""; display: inline-block; width: 2.5rem; height: 2px; margin-right: .75rem; vertical-align: middle; background: var(--color-primary); }
 .marquee-track { width: max-content; animation: marquee 22s linear infinite; }
 .chat-scroll { scrollbar-width: thin; scrollbar-color: var(--color-steel) transparent; }
+.split-word { display: inline-block; will-change: transform; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }

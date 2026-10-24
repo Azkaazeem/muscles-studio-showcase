@@ -124,9 +124,9 @@ export function PageHero({ kicker, title, highlight, text }: { kicker: string; t
   return (
     <section className="industrial-grid px-5 pb-16 pt-36 lg:px-8 lg:pb-24">
       <div className="mx-auto max-w-7xl">
-        <p className="section-kicker text-xs font-bold uppercase tracking-[.25em] text-primary">{kicker}</p>
-        <h1 className="mt-5 max-w-5xl font-display text-6xl font-black uppercase leading-[.9] sm:text-8xl">{title} {highlight && <span className="text-primary">{highlight}</span>}</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{text}</p>
+        <p data-hero className="section-kicker text-xs font-bold uppercase tracking-[.25em] text-primary">{kicker}</p>
+        <h1 data-hero className="mt-5 max-w-5xl font-display text-6xl font-black uppercase leading-[.9] sm:text-8xl">{title} {highlight && <span className="text-primary">{highlight}</span>}</h1>
+        <p data-hero className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{text}</p>
       </div>
     </section>
   );

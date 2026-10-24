@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowRight, Dumbbell, Flame, HeartPulse, Timer } from "lucide-react";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button } from "@/components/ui/button";
 import { PageFrame, PageHero } from "@/components/gym/SiteChrome";
+import { usePageMotion } from "@/hooks/use-page-motion";
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -35,19 +33,12 @@ const courses = [
 ];
 
 function CoursesPage() {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const context = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((item) => gsap.from(item, { y: 50, opacity: 0, duration: .7, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 88%" } }));
-    }, root);
-    return () => context.revert();
-  }, []);
+  const root = usePageMotion();
   return <div ref={root}><PageFrame>
     <PageHero kicker="Programs & classes" title="Train with a" highlight="plan." text="Programs for men and women, with clear structure and certified coaches who keep you accountable." />
-    <section className="px-5 pb-24 lg:px-8 lg:pb-32"><div className="mx-auto max-w-7xl grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
+    <section className="px-5 pb-24 lg:px-8 lg:pb-32"><div data-stagger className="mx-auto max-w-7xl grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
       {courses.map(({ icon: Icon, ...course }) => (
-        <article data-reveal key={course.title} className="bg-card p-8 transition-colors hover:bg-secondary">
+        <article key={course.title} className="bg-card p-8 transition-colors hover:bg-secondary">
           <Icon className="size-9 text-primary" />
           <h2 className="mt-10 font-display text-2xl font-bold uppercase">{course.title}</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{course.text}</p>
